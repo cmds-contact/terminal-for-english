@@ -19,6 +19,7 @@
 - **접이식 사이드바**: 필요할 때만 번역 패널 표시
 - **번역 히스토리**: 이전 번역 기록 저장 및 재사용
 - **키보드 단축키**: 빠른 워크플로우를 위한 단축키 지원
+- **단축키 커스터마이징**: 모든 단축키를 사용자 정의 가능 (v1.1.0+)
 
 ## Screenshots
 
@@ -95,8 +96,8 @@ open TerminalForEnglish.xcodeproj
 
 ### Keyboard Shortcuts
 
-| Action | Shortcut |
-|--------|----------|
+| Action | Default Shortcut |
+|--------|------------------|
 | Toggle Sidebar | `Cmd + Shift + T` |
 | Translate & Send | `Cmd + Return` |
 | Copy Translation | `Cmd + Shift + C` |
@@ -104,6 +105,9 @@ open TerminalForEnglish.xcodeproj
 | Focus Terminal | `Cmd + 1` |
 | Focus Translation | `Cmd + 2` |
 | Clear Fields | `Cmd + K` |
+
+> **Tip**: Settings → Shortcuts에서 모든 단축키를 커스터마이징할 수 있습니다.
+> 단축키 옆 버튼을 클릭하고 원하는 키 조합을 입력하세요.
 
 ## Project Structure
 
@@ -127,12 +131,14 @@ TerminalForEnglish/
 │   │       └── MainWindowView.swift
 │   └── Settings/
 │       └── Views/
-│           └── SettingsView.swift
+│           ├── SettingsView.swift
+│           └── ShortcutRecorderView.swift  # Shortcut customization UI
 ├── Core/
 │   ├── Models/
 │   │   └── TranslationEntry.swift
 │   ├── Services/
-│   │   └── KeychainService.swift         # Secure API key storage
+│   │   ├── KeychainService.swift         # Secure API key storage
+│   │   └── KeyboardShortcutManager.swift # Shortcut management
 │   └── Extensions/
 │       └── String+Language.swift         # Korean detection
 └── Resources/

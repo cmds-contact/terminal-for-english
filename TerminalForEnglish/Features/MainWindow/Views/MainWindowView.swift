@@ -1,11 +1,18 @@
 import SwiftUI
 import SwiftTerm
 
+enum FocusableElement: Hashable {
+    case terminal
+    case translationInput
+}
+
 struct MainWindowView: View {
     @EnvironmentObject var appState: AppState
     @StateObject private var translationVM = TranslationViewModel()
+    @ObservedObject private var shortcutManager = KeyboardShortcutManager.shared
     @State private var terminalView: LocalProcessTerminalView?
     @State private var showingOnboarding = false
+    @State private var focusedElement: FocusableElement? = .terminal
 
     var body: some View {
         HSplitView {
@@ -17,15 +24,18 @@ struct MainWindowView: View {
             if appState.isSidebarVisible {
                 TranslationSidebarView(
                     viewModel: translationVM,
-                    onSendToTerminal: sendToTerminal
+                    onSendToTerminal: sendToTerminal,
+                    focusedElement: $focusedElement
                 )
                 .transition(.move(edge: .trailing))
             }
         }
         .frame(minWidth: 700, minHeight: 500)
+        .id(shortcutManager.shortcutsVersion) // Force refresh when shortcuts change
         .onAppear {
             checkAPIKey()
             translationVM.setAPIKey(appState.apiKey)
+            setupKeyboardMonitor()
         }
         .sheet(isPresented: $showingOnboarding) {
             OnboardingView()
@@ -75,6 +85,79 @@ struct MainWindowView: View {
     private func checkAPIKey() {
         if appState.apiKey.isEmpty {
             showingOnboarding = true
+        }
+    }
+
+    private func setupKeyboardMonitor() {
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            if handleShortcut(event: event) {
+                return nil // Consume the event
+            }
+            return event
+        }
+    }
+
+    private func handleShortcut(event: NSEvent) -> Bool {
+        // Get modifiers
+        var modifiers = Set<ShortcutDefinition.ModifierKey>()
+        if event.modifierFlags.contains(.command) {
+            modifiers.insert(.command)
+        }
+        if event.modifierFlags.contains(.shift) {
+            modifiers.insert(.shift)
+        }
+        if event.modifierFlags.contains(.option) {
+            modifiers.insert(.option)
+        }
+        if event.modifierFlags.contains(.control) {
+            modifiers.insert(.control)
+        }
+
+        // Get the key
+        let key = keyStringFromEvent(event)
+        guard !key.isEmpty else { return false }
+
+        // Check Focus Terminal shortcut
+        let focusTerminalShortcut = shortcutManager.getShortcut(for: .focusTerminal)
+        if key == focusTerminalShortcut.key && modifiers == focusTerminalShortcut.modifiers {
+            focusTerminalView()
+            return true
+        }
+
+        // Check Focus Translation shortcut
+        let focusTranslationShortcut = shortcutManager.getShortcut(for: .focusTranslation)
+        if key == focusTranslationShortcut.key && modifiers == focusTranslationShortcut.modifiers {
+            focusedElement = .translationInput
+            return true
+        }
+
+        return false
+    }
+
+    private func keyStringFromEvent(_ event: NSEvent) -> String {
+        switch event.keyCode {
+        case 36: return "return"
+        case 48: return "tab"
+        case 49: return "space"
+        case 51: return "delete"
+        case 53: return "escape"
+        case 123: return "left"
+        case 124: return "right"
+        case 125: return "down"
+        case 126: return "up"
+        default:
+            if let characters = event.charactersIgnoringModifiers?.lowercased(),
+               !characters.isEmpty {
+                return String(characters.first!)
+            }
+            return ""
+        }
+    }
+
+    private func focusTerminalView() {
+        focusedElement = .terminal
+        if let terminal = terminalView {
+            terminal.window?.makeFirstResponder(terminal)
         }
     }
 }

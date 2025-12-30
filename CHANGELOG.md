@@ -16,6 +16,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] - 2024-12-30
+
+### Added
+
+#### Keyboard Shortcut Customization
+- **ShortcutRecorderView**: macOS 시스템 환경설정 스타일의 키 입력 캡처 UI
+- **KeyboardShortcutManager**: 7개 단축키 중앙 관리 및 UserDefaults 저장
+- Settings → Shortcuts 탭에서 모든 단축키 커스터마이징 가능
+- 개별 단축키 리셋 및 전체 기본값 복원 기능
+- 시스템 단축키(⌘Q, ⌘W 등) 충돌 방지
+
+#### Focus Management
+- ⌘1 (Focus Terminal) 단축키 구현 - 이제 실제로 작동
+- ⌘2 (Focus Translation) 단축키 구현 - 이제 실제로 작동
+- NSEvent 글로벌 모니터링을 통한 포커스 전환
+
+### Changed
+- 모든 단축키가 하드코딩에서 동적 바인딩으로 변경
+- ShortcutsSettingsView: 읽기 전용 → 편집 가능한 UI
+- TranslationSidebarView: focusedElement 바인딩 추가
+
+### Technical
+- `KeyboardShortcutManager.swift` 생성 (Core/Services/)
+- `ShortcutRecorderView.swift` 생성 (Features/Settings/Views/)
+- `ShortcutDefinition` 모델: Codable, key + modifiers 저장
+- `ShortcutAction` enum: 7개 액션 정의
+- View.id() modifier를 통한 단축키 변경 시 뷰 갱신
+
+### Files Created
+```
+Core/Services/KeyboardShortcutManager.swift
+Features/Settings/Views/ShortcutRecorderView.swift
+```
+
+### Files Modified
+```
+App/TerminalForEnglishApp.swift
+Features/MainWindow/Views/MainWindowView.swift
+Features/Translation/Views/TranslationSidebarView.swift
+Features/Settings/Views/SettingsView.swift
+```
+
+---
+
 ## [1.0.0] - 2024-12-30
 
 ### Fixed
@@ -115,7 +159,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] Added loading indicators
 - [x] Created app icon placeholder
 
-### Files Created
+### Files Created (v1.0.0)
 
 ```
 TerminalForEnglish/
@@ -137,6 +181,18 @@ TerminalForEnglish/
     ├── Info.plist
     ├── TerminalForEnglish.entitlements
     └── Assets.xcassets/
+```
+
+### Files Added (v1.1.0)
+
+```
+TerminalForEnglish/
+├── Core/
+│   └── Services/
+│       └── KeyboardShortcutManager.swift   # NEW
+└── Features/
+    └── Settings/Views/
+        └── ShortcutRecorderView.swift      # NEW
 ```
 
 ### Dependencies

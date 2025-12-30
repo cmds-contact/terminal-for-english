@@ -10,6 +10,7 @@
 		07F17A8CAEAC4393EDB6F210 /* String+Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECB372454267C22067FC3B68 /* String+Language.swift */; };
 		2CF26F534DAC83086B502377 /* TerminalForEnglishApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA53837D4379139FC30A358 /* TerminalForEnglishApp.swift */; };
 		2D32D7C3315C772BD7DE5D3E /* DeepLService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DD33F1E791580CFC1A5E868 /* DeepLService.swift */; };
+		4167A6A49638FDE87AE88FDF /* ShortcutRecorderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6607371C61B419FDE6314B40 /* ShortcutRecorderView.swift */; };
 		47A953137357E8362EB203D4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EA828681F0D4C9D68EE7B97 /* SettingsView.swift */; };
 		4FF8F690C88E12D79C793584 /* TranslationSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A363BBA43667674F416E0E5 /* TranslationSidebarView.swift */; };
 		65A27633CA999D0208C8A3A2 /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354C130AEFF140FDD854D499 /* MainWindowView.swift */; };
@@ -19,6 +20,7 @@
 		B89789E62B194CE5FC5AFC43 /* TranslationEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C27510F51EBD2BF64A1BC20 /* TranslationEntry.swift */; };
 		C65521ECFB73E61CB685C616 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 486B64FB6361487AA0705C19 /* Assets.xcassets */; };
 		E23246A83520B35D6AD66472 /* TranslationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD38E500698B1BD559C1C6FF /* TranslationViewModel.swift */; };
+		F503BDE3D44ED27F23E8A824 /* KeyboardShortcutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA220E8ADA6C9204FC0AA048 /* KeyboardShortcutManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,11 +32,13 @@
 		3A363BBA43667674F416E0E5 /* TranslationSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationSidebarView.swift; sourceTree = "<group>"; };
 		486B64FB6361487AA0705C19 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		62C339602832D00556893056 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6607371C61B419FDE6314B40 /* ShortcutRecorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorderView.swift; sourceTree = "<group>"; };
 		8DD33F1E791580CFC1A5E868 /* DeepLService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLService.swift; sourceTree = "<group>"; };
 		9EA828681F0D4C9D68EE7B97 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		AE685FF12E9A9497B029A798 /* TerminalForEnglish.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TerminalForEnglish.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CD38E500698B1BD559C1C6FF /* TranslationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationViewModel.swift; sourceTree = "<group>"; };
 		DFA53837D4379139FC30A358 /* TerminalForEnglishApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalForEnglishApp.swift; sourceTree = "<group>"; };
+		EA220E8ADA6C9204FC0AA048 /* KeyboardShortcutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardShortcutManager.swift; sourceTree = "<group>"; };
 		ECB372454267C22067FC3B68 /* String+Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Language.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -81,6 +85,7 @@
 		484BAA791BFB9427F3C0EA8C /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				EA220E8ADA6C9204FC0AA048 /* KeyboardShortcutManager.swift */,
 				305D8CAD1BE782810B8F55F4 /* KeychainService.swift */,
 			);
 			path = Services;
@@ -161,6 +166,7 @@
 			isa = PBXGroup;
 			children = (
 				9EA828681F0D4C9D68EE7B97 /* SettingsView.swift */,
+				6607371C61B419FDE6314B40 /* ShortcutRecorderView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -314,9 +320,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D32D7C3315C772BD7DE5D3E /* DeepLService.swift in Sources */,
+				F503BDE3D44ED27F23E8A824 /* KeyboardShortcutManager.swift in Sources */,
 				746DBE4D5C2CAC011B164F33 /* KeychainService.swift in Sources */,
 				65A27633CA999D0208C8A3A2 /* MainWindowView.swift in Sources */,
 				47A953137357E8362EB203D4 /* SettingsView.swift in Sources */,
+				4167A6A49638FDE87AE88FDF /* ShortcutRecorderView.swift in Sources */,
 				07F17A8CAEAC4393EDB6F210 /* String+Language.swift in Sources */,
 				70138F3238D772E5EF2974D9 /* TerminalContainerView.swift in Sources */,
 				2CF26F534DAC83086B502377 /* TerminalForEnglishApp.swift in Sources */,

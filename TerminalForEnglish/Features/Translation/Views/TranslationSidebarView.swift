@@ -3,7 +3,9 @@ import SwiftUI
 struct TranslationSidebarView: View {
     @ObservedObject var viewModel: TranslationViewModel
     @EnvironmentObject var appState: AppState
+    @ObservedObject private var shortcutManager = KeyboardShortcutManager.shared
     var onSendToTerminal: ((String) -> Void)?
+    @Binding var focusedElement: FocusableElement?
 
     @FocusState private var isInputFocused: Bool
 
@@ -35,18 +37,25 @@ struct TranslationSidebarView: View {
         }
         .frame(minWidth: 280, maxWidth: 350)
         .background(Color(NSColor.controlBackgroundColor))
+        .id(shortcutManager.shortcutsVersion) // Force refresh when shortcuts change
         .onAppear {
             viewModel.setAPIKey(appState.apiKey)
         }
         .onChange(of: appState.apiKey) { newValue in
             viewModel.setAPIKey(newValue)
         }
+        .onChange(of: focusedElement) { newValue in
+            if newValue == .translationInput {
+                isInputFocused = true
+            }
+        }
     }
 
     // MARK: - Header
 
     private var headerView: some View {
-        HStack {
+        let shortcut = shortcutManager.getShortcut(for: .switchDirection)
+        return HStack {
             Text("Translation")
                 .font(.headline)
 
@@ -62,7 +71,7 @@ struct TranslationSidebarView: View {
             }
             .buttonStyle(.bordered)
             .controlSize(.small)
-            .keyboardShortcut("d", modifiers: .command)
+            .keyboardShortcut(shortcut.keyEquivalent, modifiers: shortcut.eventModifiers)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -98,11 +107,12 @@ struct TranslationSidebarView: View {
     // MARK: - Action Buttons
 
     private var actionButtons: some View {
-        HStack {
+        let clearShortcut = shortcutManager.getShortcut(for: .clearFields)
+        return HStack {
             Button("Clear") {
                 viewModel.clear()
             }
-            .keyboardShortcut("k", modifiers: .command)
+            .keyboardShortcut(clearShortcut.keyEquivalent, modifiers: clearShortcut.eventModifiers)
 
             Spacer()
 
@@ -127,7 +137,8 @@ struct TranslationSidebarView: View {
     // MARK: - Output Section
 
     private var outputSection: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        let copyShortcut = shortcutManager.getShortcut(for: .copyTranslation)
+        return VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Text(viewModel.direction == .koreanToEnglish ? "English Output:" : "Korean Output:")
                     .font(.caption)
@@ -142,7 +153,7 @@ struct TranslationSidebarView: View {
                     }
                     .buttonStyle(.borderless)
                     .help("Copy to clipboard")
-                    .keyboardShortcut("c", modifiers: [.command, .shift])
+                    .keyboardShortcut(copyShortcut.keyEquivalent, modifiers: copyShortcut.eventModifiers)
                 }
             }
 
@@ -178,7 +189,8 @@ struct TranslationSidebarView: View {
     // MARK: - Send Button
 
     private var sendButton: some View {
-        Button(action: {
+        let sendShortcut = shortcutManager.getShortcut(for: .translateAndSend)
+        return Button(action: {
             guard !viewModel.outputText.isEmpty else { return }
             onSendToTerminal?(viewModel.outputText)
         }) {
@@ -192,7 +204,7 @@ struct TranslationSidebarView: View {
         .disabled(viewModel.outputText.isEmpty)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .keyboardShortcut(.return, modifiers: .command)
+        .keyboardShortcut(sendShortcut.keyEquivalent, modifiers: sendShortcut.eventModifiers)
     }
 
     // MARK: - History Section

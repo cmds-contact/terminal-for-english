@@ -208,45 +208,38 @@ struct TerminalSettingsView: View {
 // MARK: - Shortcuts Settings
 
 struct ShortcutsSettingsView: View {
+    @ObservedObject private var shortcutManager = KeyboardShortcutManager.shared
+
     var body: some View {
         Form {
             Section {
-                Text("Keyboard Shortcuts")
-                    .font(.headline)
-
                 VStack(alignment: .leading, spacing: 8) {
-                    ShortcutRow(action: "Toggle Sidebar", shortcut: "⌘⇧T")
-                    ShortcutRow(action: "Translate & Send", shortcut: "⌘↩")
-                    ShortcutRow(action: "Copy Translation", shortcut: "⌘⇧C")
-                    ShortcutRow(action: "Switch Direction", shortcut: "⌘D")
-                    ShortcutRow(action: "Focus Terminal", shortcut: "⌘1")
-                    ShortcutRow(action: "Focus Translation", shortcut: "⌘2")
-                    ShortcutRow(action: "Clear Fields", shortcut: "⌘K")
+                    HStack {
+                        Text("Keyboard Shortcuts")
+                            .font(.headline)
+
+                        Spacer()
+
+                        Button("Reset All") {
+                            shortcutManager.resetToDefaults()
+                        }
+                        .font(.caption)
+                        .buttonStyle(.borderless)
+                    }
+
+                    Text("Click a shortcut to customize. Must include ⌘.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+
+                    Divider()
+
+                    ForEach(ShortcutAction.allCases) { action in
+                        ShortcutRecorderButton(action: action, manager: shortcutManager)
+                    }
                 }
             }
         }
         .padding()
-    }
-}
-
-struct ShortcutRow: View {
-    let action: String
-    let shortcut: String
-
-    var body: some View {
-        HStack {
-            Text(action)
-                .foregroundColor(.primary)
-            Spacer()
-            Text(shortcut)
-                .font(.system(.body, design: .monospaced))
-                .foregroundColor(.secondary)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
-                .background(Color(NSColor.controlBackgroundColor))
-                .cornerRadius(4)
-        }
-        .padding(.vertical, 2)
     }
 }
 

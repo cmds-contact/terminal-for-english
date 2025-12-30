@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct TerminalForEnglishApp: App {
     @StateObject private var appState = AppState()
+    @ObservedObject private var shortcutManager = KeyboardShortcutManager.shared
 
     var body: some Scene {
         WindowGroup {
@@ -20,10 +21,11 @@ struct TerminalForEnglishApp: App {
             }
 
             CommandGroup(after: .sidebar) {
+                let shortcut = shortcutManager.getShortcut(for: .toggleSidebar)
                 Button("Toggle Translation Sidebar") {
                     appState.isSidebarVisible.toggle()
                 }
-                .keyboardShortcut("t", modifiers: [.command, .shift])
+                .keyboardShortcut(shortcut.keyEquivalent, modifiers: shortcut.eventModifiers)
             }
         }
 
